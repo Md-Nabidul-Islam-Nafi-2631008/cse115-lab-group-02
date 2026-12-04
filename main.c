@@ -10,8 +10,8 @@
 
 
 
-
 /*  Function Prototypes  */                                             /*  Defined By  */
+
 int menu_choice(void);
 int edit(char text[], int size);                                        /*  Md.Nabidul Islam Nafi  */
 void search_word(char text[], char key[], int location[]);
@@ -22,6 +22,8 @@ void print_file(char text[]);
 void read_file(char text []);
 void console_clear(void);
 void format(char text[]);
+int isbackspace(char character);                                        /*  Md. Nabidul Islam Nafi  */
+int canprint(char character);                                           /*  Md. Nabidul Islam Nafi  */
 
 
 
@@ -73,33 +75,65 @@ void console_clear(void)
 int edit(char text[], int n)
 {
     char ch;
+    int idx = -1;
     
+    console_clear();
+    printf("%s", text);
+
     while (1)
     {
-        console_clear();
-        printf("%s", text);
-
         ch = _getch();
+        if ((ui_)ch == 13)  ch = '\n';
 
-        if (text[n - 1] == '\n' && (ui_)ch == 13)
+        if ((ui_)ch == 27)  
         {
-            break;
-        } else if ((ui_)ch == 8 || (ui_)ch == 127)
+            idx = n;
+        } else if (isbackspace(ch))
         {   
             if (n != 0)
             {
                 --n;
                 text[n] = '\0';
+                console_clear();
+                printf("%s", text);
             }
-        } else
+        } else if (canprint(ch))
         {
-            if ((ui_)ch == 13)  text[n] = '\n';
-            else                text[n] = ch;
-            
+            printf("%c", ch);
+
+            text[n] = ch;   
             ++n;
             text[n] = '\0';
         }
+
+        if (idx != -1 &&
+            ((strncmp(&text[idx], ":q\n", 3) == 0) || 
+             (strncmp(&text[idx], ":wq\n", 4) == 0)))
+        {
+            n = idx;
+            text[n] = '\0';
+            break;
+        } 
     }
 
     return n;
+}
+
+int isbackspace(char character)
+{
+    ui_ ch = (ui_)character;
+    if (ch == 8 || ch == 127)
+        return 1;
+    else    
+        return 0;
+}
+
+int canprint(char character)
+{
+    ui_ ch = (ui_)character;
+
+    if (ch >= 32 || ch == 9 || ch == 10)
+        return 1;
+    else
+        return 0;
 }
