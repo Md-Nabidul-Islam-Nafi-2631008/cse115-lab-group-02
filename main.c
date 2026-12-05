@@ -8,23 +8,45 @@
 #define ui_ unsigned int
 #define MAX 1000
 
+typedef struct
+{
+    char content[70];
+    int start_pos;
+} Word;
+
+typedef struct 
+{
+    char content[MAX];
+    int start_pos;
+} Line;
 
 
 /*  Function Prototypes  */                                             /*  Defined By  */
 
+void console_clear(void);                                               /*  Md. Nabidul Islam Nafi  */    
 int menu_choice(void);
-int edit(char text[], int size);                                        /*  Md.Nabidul Islam Nafi  */
-void search_word(char text[], char key[], int location[]);
-void search_first_char(char text[], char key, int location[]);
-void delete_word(char text[], char target[]);
-void change_occurence(char text[], char from[], char to[]);
-void print_file(char text[]);
-void read_file(char text []);
-void console_clear(void);
-void format(char text[]);
+int edit(char text[], int size);                                        /*  Md. Nabidul Islam Nafi  */
 int isbackspace(char character);                                        /*  Md. Nabidul Islam Nafi  */
 int canprint(char character);                                           /*  Md. Nabidul Islam Nafi  */
-
+int search_text(char text[], char target[], int positions[]);
+void letter_frequency(char text[]);
+void format(char text[]);
+int word_separator(char text[], Word words[]);
+int line_separator(char text[], Line lines[]);
+void sort_words(Word words[], int length);
+void sort_lines(Line lines[], int length);
+int search_words(Word word[], int length, char key[]);
+int search_lines(Line lines[], int length, char key[]);
+void delete_word(Word words[], int length, char target[]);
+void delete_line(Line lines[], int length, char taget[]);
+void shift_text(char text[], int k);
+int squeeze_spaces(char text[]);
+void reverse_text(char text[]);
+int check_anangram(Word words[], char target[], Word found[]);
+int check_palindrome(Word words[], Word found[]);
+void print_file(char text[]);
+void read_file(char text []);
+void change_occurence(char text[], char from[], char to[]);
 
 
 int main(void)
@@ -113,7 +135,10 @@ int edit(char text[], int n)
             n = idx;
             text[n] = '\0';
             break;
-        } 
+        } else if (n < idx)
+        {
+            idx = -1;
+        }
     }
 
     return n;
@@ -136,4 +161,137 @@ int canprint(char character)
         return 1;
     else
         return 0;
+}
+
+int search_text(char text[], char word[], int locations[])
+{
+    /*  
+        Same as in Exercise no. 15
+        Here just places changed to locations
+    */
+}
+
+void letter_frequency(char text[])
+{
+    /*
+        As in Exercise 7
+        Here just implement them in a function,
+        and make sure you are printing them
+    */
+}
+
+void format(char text[])
+{
+    /*
+        As in exercise 11
+        But a little advance, Like in exercise we capitalise all the word
+        but in this function make sure to implement it in a it follow punctuation
+        as much as possible like a single I would always be capital and at the beginning of 
+        the sentence first alphabet would be capital and so on.
+        
+        And if you only follow the exercise then make sure to change the function name to 
+        void capitalise(char text[]);
+    */
+}
+
+int word_separator(char text[], Word words[])
+{
+    /*
+        Exercise 10 partly 
+        Here we will separate each word by space only
+        and assign each word in words structure array with its starting position
+        make sure to place null character after each word
+        and at the end return the word count
+    */
+}
+
+int line_separator(char text[], Line lines[])
+{
+    /*
+        Separate each sentence by (.) fullstop or (;) semicolon
+        and assigning them as instructed in word_separator
+        place null character after each line
+        and return the line count 
+    */
+}
+
+void delete_word(Word words[], int length, char target[])
+{
+    /*
+        delete the first word that matches the target
+        And also change the starting index of every word dynamically 
+        for every word that comes after the deleted word
+        like say deleted word has starting position of 7
+        then after deletion the starting position of the word that comes after would be 7
+        and lets say the deleted word has 6 characters then every words starting position would be 
+        shifted by 6 characters 
+    */
+}
+
+void delete_line(Line lines[], int length, char target[])
+{
+    /*
+        same logic as delete word
+    */
+}
+
+void shift_text(char text[], int k)
+{
+    /*
+        same as Exercise 13
+    */
+}
+
+
+int squeeze_spaces(char text[])
+{
+    /*
+        As in Exercise 12
+    */
+}
+
+void reverse_text(char text[])
+{
+    /*
+        As in exercise 3
+    */
+}
+
+int check_anangram(Word words[], char target[], Word found[])
+{
+    /*
+        As in exercise 8
+        Just check if any word that is anagram with the targeted word
+        if found any count it and store in found
+        and return the how many such words found
+    */
+}
+
+int check_palindrome(Word words[], Word found[])
+{
+    /*
+        As in Exercise 9
+        but check for every word if they are plindrome or not
+        and assign if found 
+        and return how many such word exist
+    */
+}
+
+
+int search_words(Word word[], int length, char key[])
+{
+    /*
+        first search using any algorithm you like
+        if you use binary search then first sort the 
+        word using the given sort function
+        and return the index at which you found the word
+        and if not found return -1
+    */
+}
+
+int search_lines(Line lines[], int length, char key[])
+{
+    /*
+        Same as search_words
+    */
 }
