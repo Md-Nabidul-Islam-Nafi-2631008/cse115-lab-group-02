@@ -230,9 +230,36 @@ void delete_word(Word words[], int length, char target[])
 
 void delete_line(Line lines[], int length, char target[])
 {
-    /*
-        same logic as delete word
-    */
+    int i, pos = -1;
+
+    for (i = 0; i < length; i++)
+    {
+         if (strcmp(lines[i].content, target) == 0)
+         {
+            pos = i;
+            break;
+         }
+    }
+
+    if (pos == -1)
+    {
+        return;
+    }
+
+    int shift = (int)strlen(lines[pos].content);
+    if (pos < length - 1)
+    {
+        shift = lines[pos + 1].start_pos - lines[pos].start_pos;
+    }
+
+    for (i = pos; i < length - 1; i++)
+    {
+        lines[i] = lines[i + 1];
+        lines[i].start_pos -= shift;
+    }
+
+    lines[length - 1].content[0] = '\0';
+    lines[length - 1].start_pos = -1;
 }
 
 void shift_text(char text[], int k)
