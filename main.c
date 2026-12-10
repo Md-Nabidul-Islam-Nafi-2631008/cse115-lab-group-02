@@ -53,6 +53,8 @@ int main(void)
 {
     char text[MAX] = "This is only for testing.";
     int locations[MAX], len;
+    char target[70];
+    Word words[MAX], found[MAX];
 
     len = strlen(text);
     
@@ -73,8 +75,54 @@ int main(void)
             case '1': 
                 len = edit(text, len);
                 break;
-            case '2': 
-            case '3':
+           case '2':
+          {
+            printf("Target word: ");
+            fgets(target, sizeof(target), stdin);
+            target[strcspn(target, "\n")] = '\0';
+
+            int count = search_text(text, target, locations);
+
+            if (count == 0)
+            {
+                printf("Not found\n");
+            }
+            else
+            {
+                printf("Count: %d\nPlaces: ", count);
+
+                for (int i = 0; i < count; i++)
+                    printf("%d ", locations[i]);
+
+                printf("\n");
+            }
+            break;
+          }
+
+        case '3':
+         {
+            int word_count = word_separator(text, words);
+             
+            words[word_count].content[0] = '\0';
+
+            int palindrome_count = check_palindrome(words, found);
+
+            printf("Words: %d\n", word_count);
+            printf("Palindrome words: ");
+
+            if (palindrome_count == 0)
+            {
+                printf("None");
+            }
+            else
+            {
+                for (int i = 0; i < palindrome_count; i++)
+                    printf("%s ", found[i].content);
+            }
+
+            printf("\n");
+            break;
+          }   
             default:
                 printf("Invalid Choice!\n");
         }
@@ -165,10 +213,31 @@ int canprint(char character)
 
 int search_text(char text[], char word[], int locations[])
 {
-    /*  
-        Same as in Exercise no. 15
-        Here just places changed to locations
-    */
+    int count = 0;
+    int text_length = strlen(text);
+    int word_length = strlen(word);
+
+    if (word_length == 0)
+        return 0;
+
+    for (int i = 0; i <= text_length - word_length; i++)
+    {
+        int j;
+
+        for (j = 0; j < word_length; j++)
+        {
+            if (text[i + j] != word[j])
+                break;
+        }
+
+        if (j == word_length)
+        {
+            locations[count] = i;
+            count++;
+        }
+    }
+
+    return count;
 }
 
 void letter_frequency(char text[])
@@ -196,14 +265,37 @@ void format(char text[])
 
 int word_separator(char text[], Word words[])
 {
-    /*
-        Exercise 10 partly 
-        Here we will separate each word by space only
-        and assign each word in words structure array with its starting position
-        make sure to place null character after each word
-        and at the end return the word count
-    */
+    int count = 0;
+    int i = 0;
+
+    while (text[i] != '\0')
+    {
+        if (text[i] == ' ')
+        {
+            i++;
+            continue;
+        }
+
+        words[count].start_pos = i;
+        int j = 0;
+
+        while (text[i] != '\0' && text[i] != ' ')
+        {
+            if (j < 69)
+            {
+                words[count].content[j] = text[i];
+                j++;
+            }
+            i++;
+        }
+
+        words[count].content[j] = '\0';
+        count++;
+    }
+
+    return count;
 }
+
 
 int line_separator(char text[], Line lines[])
 {
@@ -269,12 +361,35 @@ int check_anangram(Word words[], char target[], Word found[])
 
 int check_palindrome(Word words[], Word found[])
 {
-    /*
-        As in Exercise 9
-        but check for every word if they are plindrome or not
-        and assign if found 
-        and return how many such word exist
-    */
+    int found_count = 0;
+
+    for (int i = 0; words[i].content[0] != '\0'; i++)
+    {
+        int left = 0;
+        int right = strlen(words[i].content) - 1;
+        int is_palindrome = 1;
+
+        while (left < right)
+        {
+            if (tolower((unsigned char)words[i].content[left]) !=
+                    tolower((unsigned char)words[i].content[right]))
+            {
+                is_palindrome = 0;
+                break;
+            }
+
+            left++;
+            right--;
+        }
+
+        if (is_palindrome)
+        {
+            found[found_count] = words[i];
+            found_count++;
+        }
+    }
+
+    return found_count;
 }
 
 
