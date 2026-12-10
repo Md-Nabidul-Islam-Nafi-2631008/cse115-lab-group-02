@@ -28,10 +28,10 @@ int menu_choice(void);
 int edit(char text[], int size);                                        /*  Md. Nabidul Islam Nafi  */
 int isbackspace(char character);                                        /*  Md. Nabidul Islam Nafi  */
 int canprint(char character);                                           /*  Md. Nabidul Islam Nafi  */
-int search_text(char text[], char target[], int positions[]);
+int search_text(char text[], char target[], int positions[]);           /*  Sammya Saha     */
 void letter_frequency(char text[]);
 void format(char text[]);
-int word_separator(char text[], Word words[]);
+int word_separator(char text[], Word words[]);                          /*   Sammya Saha       */
 int line_separator(char text[], Line lines[]);
 void sort_words(Word words[], int length);
 void sort_lines(Line lines[], int length);
@@ -43,7 +43,7 @@ void shift_text(char text[], int k);
 int squeeze_spaces(char text[]);
 void reverse_text(char text[]);
 int check_anangram(Word words[], char target[], Word found[]);           /* Gourav Saha */
-int check_palindrome(Word words[], Word found[]);
+int check_palindrome(Word words[], int length, Word found[]);                        /*Sammya Saha    */
 void print_file(char text[]);
 void read_file(char text []);
 void change_occurence(char text[], char from[], char to[]);
@@ -103,9 +103,7 @@ int main(void)
          {
             int word_count = word_separator(text, words);
              
-            words[word_count].content[0] = '\0';
-
-            int palindrome_count = check_palindrome(words, found);
+            int palindrome_count = check_palindrome(words,word count,found);
 
             printf("Words: %d\n", word_count);
             printf("Palindrome words: ");
@@ -420,11 +418,11 @@ int check_anangram(Word words[], char target[], Word found[])
     return found_count;
 }
 
-int check_palindrome(Word words[], Word found[])
+int check_palindrome(Word words[], int n, Word found[])
 {
     int found_count = 0;
 
-    for (int i = 0; words[i].content[0] != '\0'; i++)
+    for (int i = 0; i < n ; i++)
     {
         int left = 0;
         int right = strlen(words[i].content) - 1;
