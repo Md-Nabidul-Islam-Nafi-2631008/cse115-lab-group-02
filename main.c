@@ -36,13 +36,13 @@ int line_separator(char text[], Line lines[]);
 void sort_words(Word words[], int length);
 void sort_lines(Line lines[], int length);
 int search_words(Word word[], int length, char key[]);
-int search_lines(Line lines[], int length, char key[]);
+int search_lines(Line lines[], int length, char key[]);                  /* Gourav Saha */
 void delete_word(Word words[], int length, char target[]);
-void delete_line(Line lines[], int length, char taget[]);
+void delete_line(Line lines[], int length, char target[]);               /* Gourav Saha */
 void shift_text(char text[], int k);
 int squeeze_spaces(char text[]);
 void reverse_text(char text[]);
-int check_anangram(Word words[], char target[], Word found[]);
+int check_anangram(Word words[], char target[], Word found[]);           /* Gourav Saha */
 int check_palindrome(Word words[], Word found[]);
 void print_file(char text[]);
 void read_file(char text []);
@@ -326,11 +326,11 @@ void delete_line(Line lines[], int length, char target[])
 
     for (i = 0; i < length; i++)
     {
-         if (strcmp(lines[i].content, target) == 0)
-         {
+        if (strcmp(lines[i].content, target) == 0)
+        {
             pos = i;
             break;
-         }
+        }
     }
 
     if (pos == -1)
@@ -378,12 +378,46 @@ void reverse_text(char text[])
 
 int check_anangram(Word words[], char target[], Word found[])
 {
-    /*
-        As in exercise 8
-        Just check if any word that is anagram with the targeted word
-        if found any count it and store in found
-        and return the how many such words found
-    */
+    int i, j, found_count = 0;
+
+    for (i = 0; words[i].content[0] != '\0'; i++)
+    {
+        int count[26] = {0};
+        int is_anagram = 1;
+
+        for (j = 0; words[i].content[j] != '\0'; j++)
+        {
+            if (isalpha((unsigned char)words[i].content[j]))
+            {
+                count[tolower((unsigned char)words[i].content[j]) - 'a']++;
+            }
+        }
+
+        for (j = 0; target[j] != '\0'; j++)
+        {
+            if (isalpha((unsigned char)target[j]))
+            {
+                count[tolower((unsigned char)target[j]) - 'a']--;
+            }
+        }
+
+        for (j = 0; j < 26; j++)
+        {
+            if (count[j] != 0)
+            {
+                is_anagram = 0;
+                break;
+            }
+        }
+
+        if (is_anagram)
+        {
+            found[found_count] = words[i];
+            found_count++;
+        }
+    }
+
+    return found_count;
 }
 
 int check_palindrome(Word words[], Word found[])
@@ -433,7 +467,13 @@ int search_words(Word word[], int length, char key[])
 
 int search_lines(Line lines[], int length, char key[])
 {
-    /*
-        Same as search_words
-    */
+    int i;
+    for (i = 0; i < length; i++)
+    {
+        if (strcmp(lines[i].content, key) == 0)
+        {
+            return i;
+        }
+    }
+    return -1;
 }
