@@ -297,13 +297,32 @@ int word_separator(char text[], Word words[])
 
 int line_separator(char text[], Line lines[])
 {
-    /*
-        Separate each sentence by (.) fullstop or (;) semicolon
-        and assigning them as instructed in word_separator
-        place null character after each line
-        and return the line count 
-    */
+    int count = 0;
+    int j = 0;
+
+    for (int i = 0; text[i] != '\0'; i++) {
+        if (text[i] == '.'||text[i]==';' ) {
+            lines[count].content[j] = '\0';
+            count++;
+            j = 0;
+        } else if (j == 0 && !isspace(text[i]))
+        {
+            lines[count].content[j++] = text[i];
+            lines[count].start_pos = i;
+        } else if (j != 0)
+        {
+            lines[count].content[j++] = text[i];
+        }
+    }
+
+    if (j > 0) {
+        lines[count].content[j] = '\0';
+        count++;
+    }
+
+    return count;
 }
+
 
 void delete_word(Word words[], int length, char target[])
 {
@@ -452,15 +471,22 @@ int check_palindrome(Word words[], int n, Word found[])
 }
 
 
-int search_words(Word word[], int length, char key[])
+
+void shift_text(char text[], int k)
 {
-    /*
-        first search using any algorithm you like
-        if you use binary search then first sort the 
-        word using the given sort function
-        and return the index at which you found the word
-        and if not found return -1
-    */
+    k = k % 26;
+
+    for (int i = 0; text[i] != '\0'; i++)
+    {
+        if (text[i] >= 'A' && text[i] <= 'Z')
+        {
+            text[i] = 'A' + (text[i] - 'A' + k) % 26;
+        }
+        else if (text[i] >= 'a' && text[i] <= 'z')
+        {
+            text[i] = 'a' + (text[i] - 'a' + k) % 26;
+        }
+    }
 }
 
 int search_lines(Line lines[], int length, char key[])
@@ -474,4 +500,25 @@ int search_lines(Line lines[], int length, char key[])
         }
     }
     return -1;
+}
+void sort_lines(Line lines[], int length)
+{
+    int i, j, min_idx;
+    Line temp;
+
+    for (i = 0; i < length - 1; i++) {
+            min_idx = i;
+        for (j = i + 1; j < length; j++) {
+            if (strcmp(lines[min_idx].content, lines[j].content) > 0) {
+               min_idx = j;
+            }
+
+            if (min_idx != i)
+            {
+                temp = lines[i];
+                lines[i] = lines[min_idx];
+                lines[min_idx] = temp;
+            }
+        }
+    }
 }
