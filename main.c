@@ -240,11 +240,28 @@ int search_text(char text[], char word[], int locations[])
 
 void letter_frequency(char text[])
 {
-    /*
-        As in Exercise 7
-        Here just implement them in a function,
-        and make sure you are printing them
-    */
+    char letter;
+    int i, count;
+
+    /* check one letter at a time, from a to z */
+    for (letter = 'a'; letter <= 'z'; letter++)
+    {
+        count = 0;
+
+        /* go through the whole text and count this letter */
+        for (i = 0; text[i] != '\0'; i++)
+        {
+            if (text[i] == letter || text[i] == letter - 32)
+            {
+                count++;
+            }
+        }
+
+        if (count > 0)
+        {
+            printf("%c : %d\n", letter, count);
+        }
+    }
 }
 
 void format(char text[])
@@ -381,16 +398,51 @@ void shift_text(char text[], int k)
 
 int squeeze_spaces(char text[])
 {
-    /*
-        As in Exercise 12
-    */
+    int read = 0;      
+    int write = 0;     
+    int removed = 0;   
+
+    while (text[read] != '\0')
+    {
+        if (text[read] == ' ' && read > 0 && text[read - 1] == ' ')
+        {
+            removed++;
+        }
+        else
+        {
+            text[write] = text[read];
+            write++;
+        }
+        read++;
+    }
+
+    text[write] = '\0';
+
+    return removed;
 }
 
 void reverse_text(char text[])
 {
-    /*
-        As in exercise 3
-    */
+    int length = 0;
+    int start, end;
+    char temp;
+
+    while (text[length] != '\0')
+    {
+        length++;
+    }
+
+    start = 0;
+    end = length - 1;
+    while (start < end)
+    {
+        temp = text[start];
+        text[start] = text[end];
+        text[end] = temp;
+
+        start++;
+        end--;
+    }
 }
 
 int check_anangram(Word words[], char target[], Word found[])
