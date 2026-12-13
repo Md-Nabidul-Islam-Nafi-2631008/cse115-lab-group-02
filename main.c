@@ -343,15 +343,37 @@ int line_separator(char text[], Line lines[])
 
 void delete_word(Word words[], int length, char target[])
 {
-    /*
-        delete the first word that matches the target
-        And also change the starting index of every word dynamically 
-        for every word that comes after the deleted word
-        like say deleted word has starting position of 7
-        then after deletion the starting position of the word that comes after would be 7
-        and lets say the deleted word has 6 characters then every words starting position would be 
-        shifted by 6 characters 
-    */
+    int i, pos = -1;
+    int shift;
+
+    for (i = 0; i < length; i++)
+    {
+        if (strcmp(words[i].content, target) == 0)
+        {
+            pos = i;
+            break;
+        }
+    }
+
+    if (pos == -1)
+    {
+        return;
+    }
+
+    if (pos < length - 1)
+    {
+        shift = words[pos + 1].start_pos - words[pos].start_pos;
+
+        for (i = pos; i < length - 1; i++)
+        {
+            words[i] = words[i + 1];
+            words[i].start_pos -= shift;
+        }
+    }
+
+    words[length - 1].content[0] = '\0';
+    words[length - 1].start_pos = -1;
+
 }
 
 void delete_line(Line lines[], int length, char target[])
@@ -541,6 +563,22 @@ void shift_text(char text[], int k)
     }
 }
 
+void search_word(Word words[], int length, char key[])
+{
+    int i;
+
+    for (i = 0; i < length; i++)
+    {   
+        if (strcmp(words[i].content, key) == 0)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+
 int search_lines(Line lines[], int length, char key[])
 {
     int i;
@@ -553,6 +591,36 @@ int search_lines(Line lines[], int length, char key[])
     }
     return -1;
 }
+
+void sort_words(Word words[], int length)
+{
+    int i, j;
+    Word temp;
+
+    for (i = 0; i < length - 1; i++)
+    {
+        for (j = 0; j < length - 1 - i; j++)
+        {
+            if (words[j].content[0] == '\0' &&
+                words[j + 1].content[0] != '\0')
+            {
+                temp = words[j];
+                words[j] = words[j + 1];
+                words[j + 1] = temp;
+            }
+            else if (words[j].content[0] != '\0' &&
+                    words[j + 1].content[0] != '\0' &&
+                    strcmp(words[j].content, words[j + 1].content) > 0)
+            {
+                temp = words[j];
+                words[j] = words[j + 1];
+                words[j + 1] = temp;
+            }
+        }
+    }
+}
+
+
 void sort_lines(Line lines[], int length)
 {
     int i, j, min_idx;
