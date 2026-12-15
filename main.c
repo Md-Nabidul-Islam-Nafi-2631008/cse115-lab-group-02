@@ -25,39 +25,45 @@ typedef struct
 
 /*  Function Prototypes  */ /*  Defined By  */
 
-void console_clear(void); /*  Md. Nabidul Islam Nafi  */
-char menu_choice(void);
-int edit(char text[]);           /*  Md. Nabidul Islam Nafi  */
-int isbackspace(char character); /*  Md. Nabidul Islam Nafi  */
-int canprint(char character);    /*  Md. Nabidul Islam Nafi  */
-void delete(char text[]);
-void save_word_change(char text[], Word words[], int length, int flag);
-void save_line_change(char text[], Line lines[], int length, int flag);
-void print_thank_you(void);
-void search(char text[]);
-void analyze(char text[]);
-void add(char text[]);
-void add_word(char text[], char flag);
-void add_line(char textp[], char flag);
-int search_text(char text[], char target[], int positions[]); /*  Sammya Saha     */
-void letter_frequency(char text[]);
+void console_clear(void);                                               /*  Md. Nabidul Islam Nafi  */
+char menu_choice(void);                                                 /*  Md. Nabidul Islam Nafi  */
+void edit(char text[]);                                                  /*  Md. Nabidul Islam Nafi  */
+int isbackspace(char character);                                        /*  Md. Nabidul Islam Nafi  */
+int canprint(char character);                                           /*  Md. Nabidul Islam Nafi  */
+void delete(char text[]);                                               /*  Md. Nabidul Islam Nafi  */
+void save_word_change(char text[], Word words[], int length, int flag); /*  Md. Nabidul Islam Nafi  */
+void save_line_change(char text[], Line lines[], int length, int flag); /*  Md. Nabidul Islam Nafi  */
+void print_thank_you(void);                                             /*  Md. Nabidul Islam Nafi  */
+void search(char text[]);                                               /*  Md. Nabidul Islam Nafi  */
+void analyze(char text[]);                                              /*  Md. Nabidul Islam Nafi  */
+void add(char text[]);                                                  /*  Md. Nabidul Islam Nafi  */
+void add_word(char text[], char flag);                                  /*  Md. Nabidul Islam Nafi  */
+void add_line(char textp[], char flag);                                 /*  Md. Nabidul Islam Nafi  */
+void caesar_cipher(char text[]);                                        /*  Md. Nabidul Islam Nafi  */
 void format(char text[]);
-int word_separator(char text[], Word words[]); /*   Sammya Saha       */
-int line_separator(char text[], Line lines[]);
-void sort_words(Word words[], int length);
-void sort_lines(Line lines[], int length);
-int search_word(Word word[], int length, char key[]);
-int search_line(Line lines[], int length, char key[]); /* Gourav Saha */
-void delete_word(Word words[], int length, int word_number);
-void delete_line(Line lines[], int length, int line_number); /* Gourav Saha */
-void shift_text(char text[], int k);
-int squeeze_spaces(char text[]);
-void reverse_text(char text[]);
+void write_file(char text[]); /*  Md. Nabidul Islam Nafi  */
+void read_file(char text[]);  /*  Md. Nabidul Islam Nafi  */
+void sort(char text[]);       /*  Md. Nabidul Islam Nafi  */
+
+int search_text(char text[], char target[], int positions[]); /*  Sammya Saha   */
+int word_separator(char text[], Word words[]);                /*  Sammya Saha   */
+int check_palindrome(Word words[], int length, Word found[]); /*  Sammya Saha   */
+
+void letter_frequency(char text[]); /*  Meskatul Jannat */
+int squeeze_spaces(char text[]);    /*  Meskatul Jannat */
+void reverse_text(char text[]);     /*  Meskatul Jannat */
+
+void shift_text(char text[], int k);           /*  Muntasir Mamun Fahim    */
+int line_separator(char text[], Line lines[]); /*  Muntasir Mamun Fahim    */
+void sort_lines(Line lines[], int length);     /*  Muntasir Mamun Fahim    */
+
+void sort_words(Word words[], int length);                   /*  Niladri Das Chanchal    */
+int search_word(Word word[], int length, char key[]);        /*  Niladri Das Chanchal    */
+void delete_word(Word words[], int length, int word_number); /*  Niladri Das Chanchal    */
+
 int check_anagram(Word words[], int length, char target[], Word found[]); /* Gourav Saha */
-int check_palindrome(Word words[], int length, Word found[]);             /*Sammya Saha    */
-void print_file(char text[]);
-void read_file(char text[]);
-void change_occurence(char text[], char from[], char to[]);
+int search_line(Line lines[], int length, char key[]);                    /* Gourav Saha */
+void delete_line(Line lines[], int length, int line_number);              /* Gourav Saha */
 
 int main(void)
 {
@@ -79,29 +85,67 @@ int main(void)
 
             break;
         }
-        else if (choice == '1') // Add
+        else if (choice == '1')
         {
             add(text);
         }
-        else if (choice == '2') // Edit
+        else if (choice == '2')
         {
             edit(text);
         }
-        else if (choice == '3') // Search
+        else if (choice == '3')
         {
             search(text);
         }
-        else if (choice == '4') // Analyze
+        else if (choice == '4')
         {
             analyze(text);
         }
-        else if (choice == '5') // Format
+        else if (choice == '5')
         {
             format(text);
         }
-        else if (choice == '6') // Delete
+        else if (choice == '6')
         {
             delete(text);
+        }
+        else if (choice == '7')
+        {
+            sort(text);
+        }
+        else if (choice == '8')
+        {
+            caesar_cipher(text);
+        }
+        else if (choice == '9')
+        {
+            reverse_text(text);
+            printf("Reversed text:\n%s\n\n", text);
+
+            while (1)
+            {
+                char choice;
+                printf("Save changes(y/n): ");
+                scanf(" %c", &choice);
+                while (getchar() != '\n')
+                    ;
+
+                if (choice == 'y')
+                {
+                    write_file(text);
+                    break;
+                }
+                else if (choice == 'n')
+                {
+                    read_file(text);
+                    break;
+                }
+                else
+                {
+                    printf("\nType y or n!\n\n");
+                }
+            }
+            printf("\n");
         }
     }
 
@@ -112,28 +156,33 @@ char menu_choice(void)
 {
     char choice;
 
-    printf("%s",
-           "1 - Add    : Word/Line\n"
-           "2 - Edit   : Append/Truncate\n"
-           "3 - Search : Text/Word/Line\n"
-           "4 - Analyze: Frequency/Anagram/Palindrome\n"
-           "5 - Format : Reverse/Punctuation\n"
-           "6 - Delete : Word/Line\n"
-           "0 - Exit\n"
-           "? ");
-
-    scanf(" %c", &choice);
-    while (getchar() != '\n')
-        ;
-
-    if (choice < '0' && choice > '6')
+    while (1)
     {
+        printf("%s",
+               "1 - Add    : Word/Line\n"
+               "2 - Edit   : Append/Truncate\n"
+               "3 - Search : Text/Word/Line\n"
+               "4 - Analyze: Frequency/Anagram/Palindrome\n"
+               "5 - Format : Reverse/Punctuation\n"
+               "6 - Delete : Word/Line\n"
+               "7 - Sort   : Words/Lines\n"
+               "8 - Caesar Cipher: Encryption/Decryption\n"
+               "9 - Reverse text\n"
+               "0 - Exit\n");
+
+        printf("? ");
+        scanf(" %c", &choice);
+        while (getchar() != '\n')
+            ;
+
+        if (choice >= '0' && choice <= '9')
+        {
+            return choice;
+        }
+
         console_clear();
         printf("\n\nInvalid Choice!\n\n");
-        menu_choice();
     }
-
-    return choice;
 }
 
 void print_thank_you(void)
@@ -224,7 +273,7 @@ void add_word(char text[], char flag)
     {
         printf("Enter the index: ");
         scanf("%d", &idx);
-        
+
         if (idx >= 0 && idx <= wns)
             break;
 
@@ -233,6 +282,12 @@ void add_word(char text[], char flag)
 
     printf("Enter word: ");
     scanf("%s", word);
+
+    if (flag == 'a')
+    {
+        idx = 0;
+        words[0].begin = ' ';
+    }
 
     if (flag == 'c' || idx == wns)
     {
@@ -246,11 +301,6 @@ void add_word(char text[], char flag)
         printf("Successfully added: %s\n\n", word);
         return;
     }
-    if (flag == 'a')
-    {
-        idx = 0;
-        words[0].begin = ' ';
-    }
 
     shift = strlen(word) + 1;
     start_pos = words[idx].start_pos;
@@ -262,7 +312,7 @@ void add_word(char text[], char flag)
         words[i + 1].start_pos += shift;
         --i;
     }
-    
+
     strcpy(words[idx].content, word);
     words[idx].start_pos = start_pos;
     words[idx].end = words[idx].begin = ' ';
@@ -282,9 +332,12 @@ void add_line(char text[], char flag)
 
     while (flag == 'b')
     {
+        char ch;
         printf("Enter the index: ");
         scanf("%d", &idx);
-        
+        while (ch = getchar() != '\n' && ch != EOF)
+            ;
+
         if (idx >= 0 && idx <= lns)
             break;
 
@@ -292,12 +345,12 @@ void add_line(char text[], char flag)
     }
 
     printf("Enter line: ");
-    scanf("%[^\n]s", line);
+    scanf("%[^\n]", line);
 
     if (flag == 'c' || idx == lns)
     {
         strcpy(lines[lns].content, line);
-        lines[lns].start_pos = strlen(text) + 1;
+        lines[lns].start_pos = strlen(text) + 2;
         lines[lns].end = '.';
         lines[lns].begin = ' ';
         ++lns;
@@ -322,7 +375,7 @@ void add_line(char text[], char flag)
         lines[i + 1].start_pos += shift;
         --i;
     }
-    
+
     strcpy(lines[idx].content, line);
     lines[idx].start_pos = start_pos;
     lines[idx].end = '.';
@@ -332,7 +385,6 @@ void add_line(char text[], char flag)
     save_line_change(text, lines, lns, -1);
     printf("Successfully Added: %s\n\n", line);
 }
-
 
 void search(char text[])
 {
@@ -366,10 +418,23 @@ void search(char text[])
     {
         int ln;
 
-        printf("Enter line number: ");
-        scanf("%d", &ln);
+        while (1)
+        {
+            printf("Enter line number: ");
+            scanf("%d", &ln);
 
-        printf("ln%d: %s\n\n", ln, lines[ln - 1]);
+            if (ln < 1 || ln > lns)
+            {
+                printf("ln%d does not exists\n", ln);
+            }
+            else
+            {
+                --ln;
+                break;
+            }
+        }
+
+        printf("ln%d: %s\n\n", ln, lines[ln]);
         return;
     }
 
@@ -412,7 +477,7 @@ void search(char text[])
 
         scanf("%79s", word);
 
-        idx = i = j = 0;
+        idx = i = j = count = 0;
         while (idx < wns)
         {
             idx = search_word(words + i, wns - i, word);
@@ -423,6 +488,10 @@ void search(char text[])
             ++count;
             while (j < lns)
             {
+                if (lines[j].start_pos <= words[i].start_pos &&
+                    (lines[j].start_pos + strlen(lines[j].content) >= words[i].start_pos))
+                    break;
+                ++j;
             }
             ++i;
             if (count == 1)
@@ -578,6 +647,8 @@ void delete(char text[])
     else if (choice == '2')
     {
         Line lines[MAX];
+        int ch;
+
         n = line_separator(text, lines);
 
         while (1)
@@ -599,7 +670,7 @@ void delete(char text[])
         if (choice == 'a')
         {
             for (i = 0; i < n; ++i)
-                printf("%d: %s\n", i + 1, lines[i].content);
+                printf("ln%d: %s\n", i + 1, lines[i].content);
 
             printf("Enter the line number: ");
             scanf("%d", &ln);
@@ -609,7 +680,7 @@ void delete(char text[])
         {
             char line[MAX];
             printf("Enter line: ");
-            scanf("%s", line);
+            scanf("%[^\n]", line);
 
             ln = search_line(lines, n, line);
         }
@@ -635,6 +706,130 @@ void delete(char text[])
     }
 }
 
+void caesar_cipher(char text[])
+{
+    char choice;
+    int key;
+
+    while (1)
+    {
+        printf("%s",
+               "a - Encryption\n"
+               "b - Decryption\n"
+               "? ");
+
+        scanf(" %c", &choice);
+        while (getchar() != '\n')
+            ;
+
+        if (choice == 'a' || choice == 'b')
+            break;
+
+        printf("\nInvalid Choice!\n\n");
+    }
+
+    printf("Key: ");
+    scanf("%d", &key);
+
+    if (choice == 'b')
+    {
+        key = 26 - key;
+        printf("Decrypted text:\n");
+    }
+    else if (choice == 'a')
+    {
+        printf("Encrypted text:\n");
+    }
+
+    shift_text(text, key);
+
+    printf("%s\n\n", text);
+
+    while (1)
+    {
+        printf("Save changes(y/n): ");
+        scanf(" %c", &choice);
+        while (getchar() != '\n')
+            ;
+
+        if (choice == 'y')
+        {
+            write_file(text);
+            break;
+        }
+        else if (choice == 'n')
+        {
+            read_file(text);
+            break;
+        }
+        else
+        {
+            printf("\nType y or n!\n\n");
+        }
+    }
+}
+
+void sort(char text[])
+{
+    char choice;
+    int i;
+
+    while (1)
+    {
+        printf("%s", "Sort by-\n"
+                     "a - Words\n"
+                     "b - Lines\n"
+                     "? ");
+
+        scanf(" %c", &choice);
+        while (getchar() != '\n')
+            ;
+
+        if (choice == 'a' || choice == 'b')
+            break;
+
+        printf("\nInvalid Choice!\n\n");
+    }
+
+    if (choice == 'a')
+    {
+        Word words[MAX];
+        int wns;
+
+        wns = word_separator(text, words);
+
+        printf("Unsorted words: \n");
+        for (i = 0; i < wns; ++i)
+            printf("wn%d: %s\n", i + 1, words[i]);
+
+        sort_words(words, wns);
+
+        printf("\nSorted words: \n");
+        for (i = 0; i < wns; ++i)
+            printf("wn%d: %s\n", i + 1, words[i]);
+    }
+    else if (choice == 'b')
+    {
+        Line lines[MAX];
+        int lns;
+
+        lns = line_separator(text, lines);
+
+        printf("Unsorted lines: \n");
+        for (i = 0; i < lns; ++i)
+            printf("ln%d: %s\n", i + 1, lines[i]);
+
+        sort_lines(lines, lns);
+
+        printf("\nSorted lines: \n");
+        for (i = 0; i < lns; ++i)
+            printf("ln%d: %s\n", i + 1, lines[i]);
+    }
+
+    printf("\n\n");
+    read_file(text);
+}
+
 void save_word_change(char text[], Word words[], int n, int flag)
 {
     int i, j, k;
@@ -646,7 +841,8 @@ void save_word_change(char text[], Word words[], int n, int flag)
         {
             printf("Save changes(y/n): ");
             scanf(" %c", &choice);
-            while (getchar() != '\n');
+            while (getchar() != '\n')
+                ;
         }
 
         if (choice == 'y' || flag == 1)
@@ -671,7 +867,7 @@ void save_word_change(char text[], Word words[], int n, int flag)
                 text[i] = '\0';
             }
 
-            print_file(text);
+            write_file(text);
             break;
         }
         else if (choice == 'n')
@@ -722,7 +918,7 @@ void save_line_change(char text[], Line lines[], int n, int flag)
                 text[i] = '\0';
             }
 
-            print_file(text);
+            write_file(text);
             break;
         }
         else if (choice == 'n')
@@ -765,7 +961,7 @@ void read_file(char text[])
     fp = NULL;
 }
 
-void print_file(char text[])
+void write_file(char text[])
 {
     FILE *fp = NULL;
 
@@ -791,7 +987,7 @@ void console_clear(void)
 #endif
 }
 
-int edit(char text[])
+void edit(char text[])
 {
     char ch;
     int esc_idx, n;
@@ -838,7 +1034,7 @@ int edit(char text[])
             n = esc_idx;
             text[n] = '\0';
             if (text[n + 1] == 'w')
-                print_file(text);
+                write_file(text);
             break;
         }
         else if (n < esc_idx)
@@ -847,7 +1043,7 @@ int edit(char text[])
         }
     }
 
-    return n;
+    read_file(text);
 }
 
 int isbackspace(char character)
@@ -1062,8 +1258,7 @@ void delete_line(Line lines[], int length, int ln)
     int shift = (int)strlen(lines[ln].content);
     if (ln < length - 1)
     {
-        shift = lines[ln + 1].start_pos - lines[ln].start_pos;
-        lines[ln + 1].begin = lines[ln].begin;
+        shift = lines[ln + 1].start_pos - lines[ln].start_pos - 1;
     }
 
     for (i = ln; i < length - 1; i++)
