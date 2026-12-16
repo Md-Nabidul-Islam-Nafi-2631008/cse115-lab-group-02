@@ -9,7 +9,7 @@
 
 typedef struct
 {
-    char content[70];
+    char content[80];
     int start_pos;
     char begin;
     char end;
@@ -40,7 +40,7 @@ void add(char text[]);                                                  /*  Md. 
 void add_word(char text[], char flag);                                  /*  Md. Nabidul Islam Nafi  */
 void add_line(char textp[], char flag);                                 /*  Md. Nabidul Islam Nafi  */
 void caesar_cipher(char text[]);                                        /*  Md. Nabidul Islam Nafi  */
-void format(char text[]);
+void format(char text[]);     /*  Md. Nabidul Islam Nafi  */
 void write_file(char text[]); /*  Md. Nabidul Islam Nafi  */
 void read_file(char text[]);  /*  Md. Nabidul Islam Nafi  */
 void sort(char text[]);       /*  Md. Nabidul Islam Nafi  */
@@ -332,11 +332,10 @@ void add_line(char text[], char flag)
 
     while (flag == 'b')
     {
-        char ch;
+        int ch;
         printf("Enter the index: ");
         scanf("%d", &idx);
-        while (ch = getchar() != '\n' && ch != EOF)
-            ;
+        while ((ch = getchar()) != '\n' && ch != EOF);
 
         if (idx >= 0 && idx <= lns)
             break;
@@ -434,7 +433,7 @@ void search(char text[])
             }
         }
 
-        printf("ln%d: %s\n\n", ln, lines[ln]);
+        printf("ln%d: %s\n\n", ln, lines[ln].content);
         return;
     }
 
@@ -502,6 +501,8 @@ void search(char text[])
         }
         if (count == 0)
             printf("No such word found");
+        else 
+            printf("\nFound word \'%s\' in %d places\n", word, count);
 
         printf("\n\n");
     }
@@ -800,13 +801,13 @@ void sort(char text[])
 
         printf("Unsorted words: \n");
         for (i = 0; i < wns; ++i)
-            printf("wn%d: %s\n", i + 1, words[i]);
+            printf("wn%d: %s\n", i + 1, words[i].content);
 
         sort_words(words, wns);
 
         printf("\nSorted words: \n");
         for (i = 0; i < wns; ++i)
-            printf("wn%d: %s\n", i + 1, words[i]);
+            printf("wn%d: %s\n", i + 1, words[i].content);
     }
     else if (choice == 'b')
     {
@@ -817,13 +818,13 @@ void sort(char text[])
 
         printf("Unsorted lines: \n");
         for (i = 0; i < lns; ++i)
-            printf("ln%d: %s\n", i + 1, lines[i]);
+            printf("ln%d: %s\n", i + 1, lines[i].content);
 
         sort_lines(lines, lns);
 
         printf("\nSorted lines: \n");
         for (i = 0; i < lns; ++i)
-            printf("ln%d: %s\n", i + 1, lines[i]);
+            printf("ln%d: %s\n", i + 1, lines[i].content);
     }
 
     printf("\n\n");
@@ -850,15 +851,13 @@ void save_word_change(char text[], Word words[], int n, int flag)
 
             for (i = j = 0; j < n; ++j)
             {
-                while (i < words[j].start_pos)
+                while (i < words[j].start_pos - 1)
                     text[i++] = ' ';
 
-                if (i != 0)
+                if (i != 0 && j != 0)
                 {
-                    if (words[j].begin == '\n')
-                        ++i;
-
-                    text[i - 1] = words[j].begin;
+                    if (words[j].begin == '\n' || !isspace(words[j - 1].end))
+                        text[i++] = words[j].begin;
                 }
 
                 for (k = 0; words[j].content[k] != '\0'; ++k)
@@ -996,6 +995,7 @@ void edit(char text[])
     esc_idx = -1;
 
     console_clear();
+    printf("\nInstructions: Press (esc + :q) to quit and (esc + :wq) to save and quit\n\n");
     printf("%s", text);
 
     while (1)
@@ -1173,7 +1173,7 @@ int word_separator(char text[], Word words[])
 
         while (text[i] != '\0' && isalnum(text[i]))
         {
-            if (j < 69)
+            if (j < 79)
             {
                 words[count].content[j] = text[i];
                 j++;
@@ -1482,16 +1482,14 @@ void sort_lines(Line lines[], int length)
         for (j = i + 1; j < length; j++)
         {
             if (strcmp(lines[min_idx].content, lines[j].content) > 0)
-            {
                 min_idx = j;
-            }
+        }
 
-            if (min_idx != i)
+        if (min_idx != i)
             {
                 temp = lines[i];
                 lines[i] = lines[min_idx];
                 lines[min_idx] = temp;
             }
-        }
     }
 }
